@@ -1,0 +1,54 @@
+@using Umbraco.Extensions
+@using Umbraco.Cms.Core.Models.Blocks
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockGridItem>
+@{
+    var accordionType = Model.Content.Value<string>("accordionType") ?? "Default";
+    var items = Model.Content.Value<BlockListModel>("accordionItems");
+    var isMultiselectable = accordionType == "Multiselectable";
+    var isBordered = accordionType == "Bordered";
+    var accordionId = $"accordion-{Model.ContentKey}";
+
+    var classes = "usa-accordion";
+    if (isBordered) classes += " usa-accordion--bordered";
+}
+@if (items != null && items.Any())
+{
+    <div class="grid-container">
+        <div class="@classes" @(isMultiselectable ? "aria-multiselectable=\"true\"" : "")>
+            @{int i = 0;}
+            @foreach (var item in items)
+            {
+                if (item?.ContentKey == null) { continue; }
+                i++;
+                var heading = item.Content.Value<string>("heading") ?? $"Item {i}";
+                var headingLevel = item.Content.Value<string>("headingLevel") ?? "h2";
+                var body = item.Content.Value<IHtmlContent>("accordionBody");
+                var expanded = item.Content.Value<bool>("accordionExpanded");
+                var panelId = $"{accordionId}-{i}";
+            }
+            @foreach (var item in items)
+            {
+                if (item?.ContentKey == null) { continue; }
+                var heading = item.Content.Value<string>("heading") ?? "";
+                var headingLevel = item.Content.Value<string>("headingLevel") ?? "h2";
+                var body = item.Content.Value<IHtmlContent>("accordionBody");
+                var expanded = item.Content.Value<bool>("accordionExpanded");
+                var idx = items.ToList().IndexOf(item) + 1;
+                var panelId = $"{accordionId}-{idx}";
+                var ht = headingLevel;
+                <@ht class="usa-accordion__heading">
+                    <button
+                        type="button"
+                        class="usa-accordion__button"
+                        aria-expanded="@(expanded ? "true" : "false")"
+                        aria-controls="@panelId">
+                        @heading
+                    </button>
+                </@ht>
+                <div id="@panelId" class="usa-accordion__content usa-prose" @(expanded ? "" : "hidden")>
+                    @body
+                </div>
+            }
+        </div>
+    </div>
+}

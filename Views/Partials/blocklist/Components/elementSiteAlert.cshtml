@@ -1,0 +1,25 @@
+@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockListItem>
+@{
+    var heading = Model.Content.Value<string>("siteAlertHeading");
+    var body = Model.Content.Value<IHtmlContent>("siteAlertBody");
+    var variant = Model.Content.Value<string>("siteAlertVariant") ?? "info";
+    var slim = Model.Content.Value<bool>("siteAlertSlim");
+
+    var classes = $"usa-site-alert usa-site-alert--{variant}";
+    if (slim) classes += " usa-site-alert--slim";
+}
+<div class="@classes" aria-label="Site alert">
+    <div class="usa-alert">
+        <div class="usa-alert__body">
+            @if (!string.IsNullOrEmpty(heading))
+            {
+                <h2 class="usa-alert__heading">@heading</h2>
+            }
+            @if (body != null)
+            {
+                <div class="usa-alert__text">@body</div>
+            }
+        </div>
+    </div>
+</div>

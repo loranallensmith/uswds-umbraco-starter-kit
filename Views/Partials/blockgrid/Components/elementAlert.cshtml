@@ -1,0 +1,25 @@
+@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockGridItem>
+@{
+    var heading = Model.Content.Value<string>("alertHeading");
+    var body = Model.Content.Value<IHtmlContent>("alertBody");
+    var variant = Model.Content.Value<string>("alertVariant") ?? "info";
+    var slim = Model.Content.Value<bool>("alertSlim");
+    var noIcon = Model.Content.Value<bool>("alertNoIcon");
+
+    var classes = $"usa-alert usa-alert--{variant}";
+    if (slim) classes += " usa-alert--slim";
+    if (noIcon) classes += " usa-alert--no-icon";
+}
+<div class="@classes" role="@(variant == "error" ? "alert" : "region")"@(variant != "error" ? $" aria-label=\"{variant} alert\"" : "")>
+    <div class="usa-alert__body">
+        @if (!string.IsNullOrEmpty(heading))
+        {
+            <h4 class="usa-alert__heading">@heading</h4>
+        }
+        @if (body != null)
+        {
+            <div class="usa-alert__text">@body</div>
+        }
+    </div>
+</div>

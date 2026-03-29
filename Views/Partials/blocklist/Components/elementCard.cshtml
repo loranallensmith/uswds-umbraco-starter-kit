@@ -1,0 +1,65 @@
+@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockListItem>
+@{
+    var heading = Model.Content.Value<string>("heading");
+    var headingLevel = Model.Content.Value<string>("headingLevel") ?? "h2";
+    var body = Model.Content.Value<IHtmlContent>("cardBody");
+    var cardLayout = Model.Content.Value<string>("cardLayout") ?? "Default";
+    var tag = Model.Content.Value<string>("cardTag");
+    var footer = Model.Content.Value<string>("cardFooter");
+    var mediaImage = Model.Content.Value<Umbraco.Cms.Core.Models.PublishedContent.IPublishedContent>("mediaImage");
+    var mediaAlt = Model.Content.Value<string>("mediaAlt") ?? "";
+    var linkText = Model.Content.Value<string>("linkText");
+    var linkLinks = Model.Content.Value<IEnumerable<Umbraco.Cms.Core.Models.Link>>("linkUrl");
+    var linkUrl = linkLinks?.FirstOrDefault()?.Url ?? "#";
+    var linkTarget = linkLinks?.FirstOrDefault()?.Target;
+    var linkNewTab = Model.Content.Value<bool>("linkNewTab");
+    var ht = headingLevel;
+
+    var cardClass = "usa-card__container";
+}
+<div class="@cardClass">
+    @if (!string.IsNullOrEmpty(tag))
+    {
+        <div class="usa-card__header">
+            <span class="usa-tag">@tag</span>
+        </div>
+    }
+    @if (mediaImage != null)
+    {
+        <div class="usa-card__media">
+            <div class="usa-card__img">
+                <img src="@mediaImage.Url()" alt="@mediaAlt" />
+            </div>
+        </div>
+    }
+    <div class="usa-card__header">
+        <@ht class="usa-card__heading">
+            @if (!string.IsNullOrEmpty(linkText))
+            {
+                <a href="@linkUrl"@(linkTarget == "_blank" || linkNewTab ? " target=\"_blank\" rel=\"noopener noreferrer\"" : "")>@heading</a>
+            }
+            else
+            {
+                @heading
+            }
+        </@ht>
+    </div>
+    @if (body != null)
+    {
+        <div class="usa-card__body">@body</div>
+    }
+    @if (!string.IsNullOrEmpty(linkText) || !string.IsNullOrEmpty(footer))
+    {
+        <div class="usa-card__footer">
+            @if (!string.IsNullOrEmpty(linkText))
+            {
+                <a class="usa-button" href="@linkUrl"@(linkTarget == "_blank" || linkNewTab ? " target=\"_blank\" rel=\"noopener noreferrer\"" : "")>@linkText</a>
+            }
+            @if (!string.IsNullOrEmpty(footer))
+            {
+                <span>@footer</span>
+            }
+        </div>
+    }
+</div>

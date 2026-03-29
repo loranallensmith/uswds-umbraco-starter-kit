@@ -1,0 +1,27 @@
+@using Umbraco.Extensions
+@using Umbraco.Cms.Core.Models.Blocks
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockListItem>
+@{
+    var items = Model.Content.Value<BlockListModel>("processListItems");
+    var showConnectors = Model.Content.Value<bool>("processListConnectors");
+}
+@if (items != null && items.Any())
+{
+    <ol class="usa-process-list">
+        @foreach (var item in items)
+        {
+            if (item?.ContentKey == null) { continue; }
+            var heading = item.Content.Value<string>("heading") ?? "";
+            var headingLevel = item.Content.Value<string>("headingLevel") ?? "h2";
+            var body = item.Content.Value<IHtmlContent>("processBody");
+            var ht = headingLevel;
+            <li class="usa-process-list__item">
+                <@ht class="usa-process-list__heading">@heading</@ht>
+                @if (body != null)
+                {
+                    <div class="usa-prose">@body</div>
+                }
+            </li>
+        }
+    </ol>
+}

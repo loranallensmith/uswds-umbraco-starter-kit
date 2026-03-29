@@ -1,0 +1,24 @@
+@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockListItem>
+@{
+    var heading = Model.Content.Value<string>("heading");
+    var headingLevel = Model.Content.Value<string>("headingLevel") ?? "h2";
+    var body = Model.Content.Value<IHtmlContent>("summaryBoxBody");
+    var ht = headingLevel;
+}
+<div class="usa-summary-box" role="region" aria-labelledby="summary-box-@Model.ContentKey">
+    <div class="usa-summary-box__body">
+        @if (!string.IsNullOrEmpty(heading))
+        {
+            <@ht class="usa-summary-box__heading" id="summary-box-@Model.ContentKey">
+                @heading
+            </@ht>
+        }
+        @if (body != null)
+        {
+            <div class="usa-summary-box__text">
+                @body
+            </div>
+        }
+    </div>
+</div>

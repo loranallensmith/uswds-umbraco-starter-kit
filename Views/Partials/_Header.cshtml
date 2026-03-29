@@ -1,0 +1,46 @@
+@{
+    var siteName = ViewBag.SiteName as string ?? "Site";
+    var siteLogo = ViewBag.SiteLogoUrl as string;
+    var headerVariant = ViewBag.HeaderVariant as string ?? "Basic";
+    var navLinks = ViewBag.PrimaryNavLinks as IEnumerable<Umbraco.Cms.Core.Models.Link> ?? Enumerable.Empty<Umbraco.Cms.Core.Models.Link>();
+    var variantClass = headerVariant?.ToLower() switch {
+        "extended" => "usa-header--extended",
+        _ => "usa-header--basic"
+    };
+}
+<header class="usa-header @variantClass" role="banner">
+    <div class="usa-nav-container">
+        <div class="usa-navbar">
+            <div class="usa-logo">
+                <em class="usa-logo__text">
+                    <a href="/" title="Home" aria-label="@siteName Home">
+                        @if (!string.IsNullOrEmpty(siteLogo))
+                        {
+                            <img src="@siteLogo" alt="@siteName" class="usa-logo__img" />
+                        }
+                        else
+                        {
+                            @siteName
+                        }
+                    </a>
+                </em>
+            </div>
+            <button type="button" class="usa-menu-btn">Menu</button>
+        </div>
+        <nav aria-label="Primary navigation" class="usa-nav">
+            <button type="button" class="usa-nav__close">
+                <img src="/assets/uswds/img/usa-icons/close.svg" role="img" alt="Close" />
+            </button>
+            <ul class="usa-nav__primary usa-accordion">
+                @foreach (var link in navLinks)
+                {
+                    <li class="usa-nav__primary-item">
+                        <a href="@link.Url" class="usa-nav__link"@(link.Target == "_blank" ? " target=\"_blank\" rel=\"noopener noreferrer\"" : "")>
+                            <span>@link.Name</span>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    </div>
+</header>

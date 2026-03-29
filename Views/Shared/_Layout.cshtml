@@ -1,0 +1,91 @@
+@using Umbraco.Extensions
+@using Umbraco.Cms.Core.Models.Blocks
+@inject Umbraco.Cms.Core.IPublishedContentQuery PublishedContentQuery
+@{
+    var siteSettings = PublishedContentQuery.ContentAtRoot().FirstOrDefault(x => x.ContentType.Alias == "siteSettings");
+
+    var siteName = siteSettings?.Value<string>("siteName") ?? "USWDS Site";
+    var siteLogoMedia = siteSettings?.Value<Umbraco.Cms.Core.Models.PublishedContent.IPublishedContent>("siteLogo");
+    var siteLogoUrl = siteLogoMedia?.Url();
+    var headerVariant = siteSettings?.Value<string>("headerVariant") ?? "Basic";
+    var footerVariant = siteSettings?.Value<string>("footerVariant") ?? "Medium";
+    var primaryNavLinks = siteSettings?.Value<IEnumerable<Umbraco.Cms.Core.Models.Link>>("primaryNavLinks") ?? Enumerable.Empty<Umbraco.Cms.Core.Models.Link>();
+    var footerNavLinks = siteSettings?.Value<IEnumerable<Umbraco.Cms.Core.Models.Link>>("footerNavLinks") ?? Enumerable.Empty<Umbraco.Cms.Core.Models.Link>();
+    var footerSecondaryLinks = siteSettings?.Value<IEnumerable<Umbraco.Cms.Core.Models.Link>>("footerSecondaryLinks") ?? Enumerable.Empty<Umbraco.Cms.Core.Models.Link>();
+    var footerAddress = siteSettings?.Value<string>("footerAddress");
+    var analyticsScript = siteSettings?.Value<string>("analyticsScript");
+
+    // Banner config
+    var bannerConfig = siteSettings?.Value<BlockListModel>("bannerConfig");
+    var bannerBlock = bannerConfig?.FirstOrDefault();
+
+    // Site Alert config
+    var siteAlertConfig = siteSettings?.Value<BlockListModel>("siteAlert");
+    var siteAlertBlock = siteAlertConfig?.FirstOrDefault();
+
+    // Pass to partials via ViewBag
+    ViewBag.SiteName = siteName;
+    ViewBag.SiteLogoUrl = siteLogoUrl;
+    ViewBag.HeaderVariant = headerVariant;
+    ViewBag.FooterVariant = footerVariant;
+    ViewBag.PrimaryNavLinks = primaryNavLinks;
+    ViewBag.FooterNavLinks = footerNavLinks;
+    ViewBag.FooterSecondaryLinks = footerSecondaryLinks;
+    ViewBag.FooterAddress = footerAddress;
+    ViewBag.BannerBlock = bannerBlock;
+
+    var pageTitle = ViewData["SeoTitle"] as string;
+    var metaDescription = ViewData["SeoDescription"] as string;
+    var noIndex = ViewData["SeoNoIndex"] is bool b && b;
+    var ogImageUrl = ViewData["SeoOgImageUrl"] as string;
+    var title = !string.IsNullOrEmpty(pageTitle) ? $"{pageTitle} | {siteName}" : siteName;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title</title>
+    @if (!string.IsNullOrEmpty(metaDescription))
+    {
+        <meta name="description" content="@metaDescription" />
+    }
+    @if (noIndex)
+    {
+        <meta name="robots" content="noindex, nofollow" />
+    }
+    @if (!string.IsNullOrEmpty(ogImageUrl))
+    {
+        <meta property="og:image" content="@ogImageUrl" />
+    }
+    <link rel="stylesheet" href="/assets/uswds/css/styles.css" />
+</head>
+<body>
+    @await Html.PartialAsync("_SkipNav")
+
+    @if (bannerBlock != null)
+    {
+        @await Html.PartialAsync("_Banner")
+    }
+
+    @if (siteAlertBlock != null)
+    {
+        @await Html.PartialAsync("blocklist/Components/elementSiteAlert", siteAlertBlock)
+    }
+
+    @await Html.PartialAsync("_Header")
+
+    <main id="main-content">
+        @RenderBody()
+    </main>
+
+    @await Html.PartialAsync("_Footer")
+
+    <script src="/assets/uswds/js/uswds-init.min.js"></script>
+    <script src="/assets/uswds/js/uswds.min.js"></script>
+    @if (!string.IsNullOrEmpty(analyticsScript))
+    {
+        @Html.Raw(analyticsScript)
+    }
+</body>
+</html>

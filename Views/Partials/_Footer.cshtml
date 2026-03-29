@@ -1,0 +1,68 @@
+@{
+    var siteName = ViewBag.SiteName as string ?? "Site";
+    var footerVariant = ViewBag.FooterVariant as string ?? "Medium";
+    var footerAddress = ViewBag.FooterAddress as string;
+    var footerNavLinks = ViewBag.FooterNavLinks as IEnumerable<Umbraco.Cms.Core.Models.Link> ?? Enumerable.Empty<Umbraco.Cms.Core.Models.Link>();
+    var footerSecondaryLinks = ViewBag.FooterSecondaryLinks as IEnumerable<Umbraco.Cms.Core.Models.Link> ?? Enumerable.Empty<Umbraco.Cms.Core.Models.Link>();
+    var variantClass = footerVariant?.ToLower() switch {
+        "big" => "usa-footer--big",
+        "slim" => "usa-footer--slim",
+        _ => ""
+    };
+}
+<footer class="usa-footer @variantClass">
+    @if (footerNavLinks.Any())
+    {
+        <div class="grid-container usa-footer__return-to-top">
+            <a href="#">Return to top</a>
+        </div>
+        <div class="usa-footer__primary-section">
+            <div class="grid-container">
+                <nav class="usa-footer__nav" aria-label="Footer navigation">
+                    <ul class="grid-row grid-gap">
+                        @foreach (var link in footerNavLinks)
+                        {
+                            <li class="mobile-lg:grid-col-4 desktop:grid-col-auto usa-footer__primary-content">
+                                <a class="usa-footer__primary-link" href="@link.Url"@(link.Target == "_blank" ? " target=\"_blank\" rel=\"noopener noreferrer\"" : "")>
+                                    @link.Name
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    }
+    <div class="usa-footer__secondary-section">
+        <div class="grid-container">
+            <div class="grid-row grid-gap">
+                <div class="usa-footer__logo grid-row mobile-lg:grid-col-6 mobile-lg:grid-gap-2">
+                    <div class="mobile-lg:grid-col-auto">
+                        <p class="usa-footer__logo-heading">@siteName</p>
+                        @if (!string.IsNullOrEmpty(footerAddress))
+                        {
+                            <p class="usa-footer__logo-text">@footerAddress</p>
+                        }
+                    </div>
+                </div>
+                @if (footerSecondaryLinks.Any())
+                {
+                    <div class="usa-footer__contact-links mobile-lg:grid-col-6">
+                        <nav class="usa-footer__secondary-links" aria-label="Secondary footer navigation">
+                            <ul class="usa-list usa-list--unstyled">
+                                @foreach (var link in footerSecondaryLinks)
+                                {
+                                    <li class="usa-footer__secondary-link">
+                                        <a href="@link.Url"@(link.Target == "_blank" ? " target=\"_blank\" rel=\"noopener noreferrer\"" : "")>
+                                            @link.Name
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </nav>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,72 @@
+﻿@using Umbraco.Extensions
+@using Umbraco.Cms.Core.Models.Blocks
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var pageTitle = Model.Value<string>("pageTitle");
+    var pageIntro = Model.Value<string>("pageIntro");
+    var headerImage = Model.Value<Umbraco.Cms.Core.Models.PublishedContent.IPublishedContent>("headerImage");
+
+    ViewData["SeoTitle"] = !string.IsNullOrEmpty(Model.Value<string>("seoTitle")) ? Model.Value<string>("seoTitle") : pageTitle;
+    ViewData["SeoDescription"] = Model.Value<string>("seoDescription");
+    ViewData["SeoNoIndex"] = Model.Value<bool>("seoNoIndex");
+    var ogImage = Model.Value<Umbraco.Cms.Core.Models.PublishedContent.IPublishedContent>("seoOgImage");
+    ViewData["SeoOgImageUrl"] = ogImage?.Url();
+
+    var pageBlocks = Model.Value<BlockGridModel>("pageBlocks");
+    var sidebarBlocks = Model.Value<BlockListModel>("sidebarBlocks");
+    var hasSidebar = sidebarBlocks != null && sidebarBlocks.Any();
+}
+<div class="grid-container">
+    @if (!string.IsNullOrEmpty(pageTitle))
+    {
+        <div class="grid-row">
+            <div class="grid-col-12">
+                @if (headerImage != null)
+                {
+                    <div class="usa-hero" style="background-image: url('@headerImage.Url()')">
+                        <div class="grid-container">
+                            <div class="usa-hero__callout">
+                                <h1 class="usa-hero__heading">@pageTitle</h1>
+                                @if (!string.IsNullOrEmpty(pageIntro))
+                                {
+                                    <p>@pageIntro</p>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="usa-section usa-section--dark padding-y-4">
+                        <h1>@pageTitle</h1>
+                        @if (!string.IsNullOrEmpty(pageIntro))
+                        {
+                            <p class="usa-intro">@pageIntro</p>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <div class="grid-row grid-gap">
+        <div class="@(hasSidebar ? "desktop:grid-col-8" : "grid-col-12")">
+            @if (pageBlocks != null && pageBlocks.Any())
+            {
+                @await Html.GetBlockGridHtmlAsync(pageBlocks)
+            }
+        </div>
+        @if (hasSidebar)
+        {
+            <aside class="desktop:grid-col-4">
+                @foreach (var block in sidebarBlocks!)
+                {
+                    if (block?.ContentKey == null) { continue; }
+                    @await Html.PartialAsync("blocklist/Components/" + block.Content.ContentType.Alias, block)
+                }
+            </aside>
+        }
+    </div>
+</div>

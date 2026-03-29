@@ -1,0 +1,46 @@
+@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockGridItem>
+@{
+    var heading = Model.Content.Value<string>("heroHeading");
+    var subheading = Model.Content.Value<string>("heroSubheading");
+    var ctaText = Model.Content.Value<string>("heroCtaText");
+    var ctaLinks = Model.Content.Value<IEnumerable<Umbraco.Cms.Core.Models.Link>>("heroCtaUrl");
+    var ctaUrl = ctaLinks?.FirstOrDefault()?.Url ?? "#";
+    var ctaTarget = ctaLinks?.FirstOrDefault()?.Target;
+    var mediaImage = Model.Content.Value<Umbraco.Cms.Core.Models.PublishedContent.IPublishedContent>("mediaImage");
+    var mediaAlt = Model.Content.Value<string>("mediaAlt") ?? "";
+    var callout = Model.Content.Value<string>("heroCallout");
+    var calloutAlt = Model.Content.Value<string>("heroCalloutAlt");
+
+    var bgStyle = mediaImage != null ? $"background-image: url('{mediaImage.Url()}')" : "";
+}
+<section class="usa-hero" aria-label="Introduction" style="@bgStyle">
+    <div class="grid-container">
+        <div class="usa-hero__callout">
+            @if (!string.IsNullOrEmpty(callout))
+            {
+                <h1 class="usa-hero__heading">
+                    @if (!string.IsNullOrEmpty(calloutAlt))
+                    {
+                        <span class="usa-hero__heading--alt">@calloutAlt</span>
+                    }
+                    @callout
+                </h1>
+            }
+            else if (!string.IsNullOrEmpty(heading))
+            {
+                <h1 class="usa-hero__heading">@heading</h1>
+            }
+            @if (!string.IsNullOrEmpty(subheading))
+            {
+                <p>@subheading</p>
+            }
+            @if (!string.IsNullOrEmpty(ctaText))
+            {
+                <a class="usa-button" href="@ctaUrl"@(ctaTarget == "_blank" ? " target=\"_blank\" rel=\"noopener noreferrer\"" : "")>
+                    @ctaText
+                </a>
+            }
+        </div>
+    </div>
+</section>

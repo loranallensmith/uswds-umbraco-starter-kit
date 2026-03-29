@@ -1,0 +1,48 @@
+@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockListItem>
+@{
+    var auto = Model.Content.Value<bool>("breadcrumbAuto");
+    var customLinks = Model.Content.Value<IEnumerable<Umbraco.Cms.Core.Models.Link>>("breadcrumbLinks");
+    var wrap = Model.Content.Value<bool>("breadcrumbWrap");
+
+    IList<(string Text, string? Url)> crumbs = new List<(string, string?)>();
+
+    if (auto)
+    {
+        // Build breadcrumbs from ancestor chain
+        var ancestors = Umbraco.Content(Model.ContentKey)?.Ancestors()?.ToList() ?? new List<Umbraco.Cms.Core.Models.PublishedContent.IPublishedContent>();
+        foreach (var ancestor in ancestors.AsEnumerable().Reverse())
+        {
+            crumbs.Add((ancestor.Name ?? "", ancestor.Url()));
+        }
+    }
+    else if (customLinks != null)
+    {
+        foreach (var link in customLinks)
+        {
+            crumbs.Add((link.Name ?? "", link.Url));
+        }
+    }
+}
+@if (crumbs.Any())
+{
+    <nav class="usa-breadcrumb@(wrap ? " usa-breadcrumb--wrap" : "")" aria-label="Breadcrumbs">
+        <ol class="usa-breadcrumb__list">
+            @for (int i = 0; i < crumbs.Count; i++)
+            {
+                var crumb = crumbs[i];
+                var isLast = i == crumbs.Count - 1;
+                <li class="usa-breadcrumb__list-item@(isLast ? " usa-current" : "")"@(isLast ? " aria-current=\"page\"" : "")>
+                    @if (!isLast && !string.IsNullOrEmpty(crumb.Url))
+                    {
+                        <a class="usa-breadcrumb__link" href="@crumb.Url"><span>@crumb.Text</span></a>
+                    }
+                    else
+                    {
+                        <span>@crumb.Text</span>
+                    }
+                </li>
+            }
+        </ol>
+    </nav>
+}

@@ -1,0 +1,91 @@
+@using Umbraco.Cms.Core.Models.Blocks
+@{
+    var bannerBlock = ViewBag.BannerBlock as BlockListItem;
+    var domain = bannerBlock?.Content.Value<string>("bannerDomain") ?? "gov";
+    var language = bannerBlock?.Content.Value<string>("bannerLanguage") ?? "English";
+    var headerOverride = bannerBlock?.Content.Value<string>("bannerHeader");
+    var isSpanish = language == "Spanish";
+    var isMil = domain == "mil";
+    var defaultHeader = isSpanish
+        ? (isMil ? "Un sitio web oficial de las Fuerzas Armadas de los Estados Unidos" : "Un sitio web oficial del Gobierno de Estados Unidos")
+        : (isMil ? "An official website of the U.S. Military" : "An official website of the United States government");
+    var bannerText = !string.IsNullOrEmpty(headerOverride) ? headerOverride : defaultHeader;
+}
+<section class="usa-banner" aria-label="@(isSpanish ? "Información oficial del sitio web del gobierno" : "Official government website")">
+    <div class="usa-accordion">
+        <header class="usa-banner__header">
+            <div class="usa-banner__inner">
+                <div class="grid-col-auto">
+                    <img
+                        aria-hidden="true"
+                        class="usa-banner__header-flag"
+                        src="/assets/uswds/img/us_flag_small.png"
+                        alt="" />
+                </div>
+                <div class="grid-col-fill tablet:grid-col-auto" aria-hidden="true">
+                    <p class="usa-banner__header-text">@bannerText</p>
+                    <p class="usa-banner__header-action">@(isSpanish ? "Así es como usted puede verificarlo" : "Here's how you know")</p>
+                </div>
+                <button
+                    type="button"
+                    class="usa-accordion__button usa-banner__button"
+                    aria-expanded="false"
+                    aria-controls="gov-banner-default">
+                    <span class="usa-banner__button-text">@(isSpanish ? "Así es como usted puede verificarlo" : "Here's how you know")</span>
+                </button>
+            </div>
+        </header>
+        <div class="usa-banner__content usa-accordion__content" id="gov-banner-default">
+            <div class="grid-row grid-gap-lg">
+                <div class="usa-banner__guidance tablet:grid-col-6">
+                    <img
+                        class="usa-banner__icon usa-media-block__img"
+                        src="/assets/uswds/img/icon-dot-gov.svg"
+                        role="img"
+                        alt=""
+                        aria-hidden="true" />
+                    <div class="usa-media-block__body">
+                        @if (isSpanish)
+                        {
+                            <p>
+                                <strong>Los sitios web oficiales usan .@domain</strong>
+                                Un sitio web <strong>.@domain</strong> pertenece a una organización oficial del Gobierno de Estados Unidos.
+                            </p>
+                        }
+                        else
+                        {
+                            <p>
+                                <strong>Official websites use .@domain</strong>
+                                A <strong>.@domain</strong> website belongs to an official government organization in the United States.
+                            </p>
+                        }
+                    </div>
+                </div>
+                <div class="usa-banner__guidance tablet:grid-col-6">
+                    <img
+                        class="usa-banner__icon usa-media-block__img"
+                        src="/assets/uswds/img/icon-https.svg"
+                        role="img"
+                        alt=""
+                        aria-hidden="true" />
+                    <div class="usa-media-block__body">
+                        @if (isSpanish)
+                        {
+                            <p>
+                                <strong>Los sitios web seguros .@domain usan HTTPS</strong>
+                                Un <strong>candado</strong> o <strong>https://</strong> significa que usted se conectó de forma segura a un sitio web .@domain.
+                            </p>
+                        }
+                        else
+                        {
+                            <p>
+                                <strong>Secure .@domain websites use HTTPS</strong>
+                                A <strong>lock</strong> ( <span class="icon-lock"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="64" viewBox="0 0 52 64" class="usa-banner__lock-image" role="img" aria-labelledby="banner-lock-description" focusable="false"><title id="banner-lock-description">A locked padlock</title><path fill="#000000" fill-rule="evenodd" d="M26 0c10.493 0 19 8.507 19 19v9h3a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4h3v-9C7 8.507 15.507 0 26 0zm0 8c-5.979 0-11 5.02-11 11v9h22v-9c0-5.979-5.02-11-11-11z"/></svg></span> ) or <strong>https://</strong> means you've safely connected to the .@domain website.
+                            </p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

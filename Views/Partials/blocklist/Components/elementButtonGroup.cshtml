@@ -1,0 +1,44 @@
+@using Umbraco.Extensions
+@using Umbraco.Cms.Core.Models.Blocks
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockListItem>
+@{
+    var segmented = Model.Content.Value<bool>("buttonGroupSegmented");
+    var buttons = Model.Content.Value<BlockListModel>("buttonGroupItems");
+}
+@if (buttons != null && buttons.Any())
+{
+    <ul class="usa-button-group@(segmented ? " usa-button-group--segmented" : "")">
+        @foreach (var btn in buttons)
+        {
+            if (btn?.ContentKey == null) { continue; }
+            var linkText = btn.Content.Value<string>("linkText");
+            var linkLinks = btn.Content.Value<IEnumerable<Umbraco.Cms.Core.Models.Link>>("linkUrl");
+            var linkUrl = linkLinks?.FirstOrDefault()?.Url ?? "#";
+            var linkTarget = linkLinks?.FirstOrDefault()?.Target;
+            var linkNewTab = btn.Content.Value<bool>("linkNewTab");
+            var style = btn.Content.Value<string>("buttonStyle") ?? "Default";
+            var size = btn.Content.Value<string>("buttonSize") ?? "Default";
+            var disabled = btn.Content.Value<bool>("buttonDisabled");
+
+            var btnClass = "usa-button";
+            if (style == "Outline") btnClass += " usa-button--outline";
+            else if (style == "Outline Inverse") btnClass += " usa-button--outline usa-button--inverse";
+            else if (style == "Unstyled") btnClass += " usa-button--unstyled";
+            else if (style == "Secondary") btnClass += " usa-button--secondary";
+            else if (style == "Accent Cool") btnClass += " usa-button--accent-cool";
+            else if (style == "Accent Warm") btnClass += " usa-button--accent-warm";
+            else if (style == "Base") btnClass += " usa-button--base";
+            if (size == "Big") btnClass += " usa-button--big";
+
+            <li class="usa-button-group__item">
+                <a
+                    class="@btnClass"
+                    href="@(disabled ? null : linkUrl)"
+                    @(linkTarget == "_blank" || linkNewTab ? "target=\"_blank\" rel=\"noopener noreferrer\"" : "")
+                    @(disabled ? "aria-disabled=\"true\" tabindex=\"-1\"" : "")>
+                    @linkText
+                </a>
+            </li>
+        }
+    </ul>
+}
