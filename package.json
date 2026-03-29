@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@uswds/uswds": "3.13.0"
+  },
+  "devDependencies": {
+    "@uswds/compile": "^1.3.2"
+  }
+}
