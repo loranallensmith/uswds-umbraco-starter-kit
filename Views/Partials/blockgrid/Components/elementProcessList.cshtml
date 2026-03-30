@@ -7,23 +7,21 @@
 }
 @if (items != null && items.Any())
 {
-    <div class="grid-container">
-        <ol class="usa-process-list">
-            @foreach (var item in items)
-            {
-                if (item?.ContentKey == null) { continue; }
-                var heading = item.Content.Value<string>("heading") ?? "";
-                var headingLevel = item.Content.Value<string>("headingLevel") ?? "h2";
-                var body = item.Content.Value<IHtmlEncodedString>("processBody");
-                var ht = headingLevel;
-                <li class="usa-process-list__item">
-                    <@ht class="usa-process-list__heading">@heading</@ht>
-                    @if (body != null)
-                    {
-                        <div class="usa-prose">@body</div>
-                    }
-                </li>
-            }
-        </ol>
-    </div>
+    <ol class="usa-process-list">
+        @foreach (var item in items)
+        {
+            if (item?.ContentKey == null) { continue; }
+            var heading = item.Content.Value<string>("heading") ?? "";
+            var headingLevel = item.Content.Value<string>("headingLevel") ?? "h2";
+            var body = item.Content.Value<IHtmlEncodedString>("processBody");
+            var ht = headingLevel;
+            <li class="usa-process-list__item">
+                @Html.Raw($"<{ht} class=\"usa-process-list__heading\">{Html.Encode(heading)}</{ht}>")
+                @if (body != null)
+                {
+                    <div class="usa-prose">@body</div>
+                }
+            </li>
+        }
+    </ol>
 }

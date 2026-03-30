@@ -24,7 +24,7 @@
             var idx = items.ToList().IndexOf(item) + 1;
             var panelId = $"{accordionId}-{idx}";
             var ht = headingLevel;
-            <@ht class="usa-accordion__heading">
+            @Html.Raw($"<{ht} class=\"usa-accordion__heading\">")
                 <button
                     type="button"
                     class="usa-accordion__button"
@@ -32,7 +32,7 @@
                     aria-controls="@panelId">
                     @heading
                 </button>
-            </@ht>
+            @Html.Raw($"</{ht}>")
             <div id="@panelId" class="usa-accordion__content usa-prose" @(expanded ? "" : "hidden")>
                 @body
             </div>

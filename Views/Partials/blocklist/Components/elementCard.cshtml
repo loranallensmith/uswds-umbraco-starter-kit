@@ -34,7 +34,7 @@
         </div>
     }
     <div class="usa-card__header">
-        <@ht class="usa-card__heading">
+        @Html.Raw($"<{ht} class=\"usa-card__heading\">")
             @if (!string.IsNullOrEmpty(linkText))
             {
                 <a href="@linkUrl"@(linkTarget == "_blank" || linkNewTab ? " target=\"_blank\" rel=\"noopener noreferrer\"" : "")>@heading</a>
@@ -43,7 +43,7 @@
             {
                 @heading
             }
-        </@ht>
+        @Html.Raw($"</{ht}>")
     </div>
     @if (body != null)
     {

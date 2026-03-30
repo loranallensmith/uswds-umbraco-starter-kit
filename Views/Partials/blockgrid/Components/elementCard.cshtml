@@ -47,7 +47,7 @@
             @{
                 var headingTag = headingLevel;
             }
-            <@headingTag class="usa-card__heading">
+            @Html.Raw($"<{headingTag} class=\"usa-card__heading\">")
                 @if (!string.IsNullOrEmpty(linkText))
                 {
                     <a href="@linkUrl"@(linkTarget == "_blank" || linkNewTab ? " target=\"_blank\" rel=\"noopener noreferrer\"" : "")>@heading</a>
@@ -56,7 +56,7 @@
                 {
                     @heading
                 }
-            </@headingTag>
+            @Html.Raw($"</{headingTag}>")
         </div>
         @if (body != null)
         {

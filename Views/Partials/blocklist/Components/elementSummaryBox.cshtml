@@ -10,9 +10,9 @@
     <div class="usa-summary-box__body">
         @if (!string.IsNullOrEmpty(heading))
         {
-            <@ht class="usa-summary-box__heading" id="summary-box-@Model.ContentKey">
+            @Html.Raw($"<{ht} class=\"usa-summary-box__heading\" id=\"summary-box-{Model.ContentKey}\">")
                 @heading
-            </@ht>
+            @Html.Raw($"</{ht}>")
         }
         @if (body != null)
         {

@@ -6,21 +6,19 @@
     var body = Model.Content.Value<IHtmlEncodedString>("summaryBoxBody");
     var ht = headingLevel;
 }
-<div class="grid-container">
-    <div class="usa-summary-box" role="region" aria-labelledby="summary-box-@Model.ContentKey">
-        <div class="usa-summary-box__body">
-            @if (!string.IsNullOrEmpty(heading))
-            {
-                <@ht class="usa-summary-box__heading" id="summary-box-@Model.ContentKey">
-                    @heading
-                </@ht>
-            }
-            @if (body != null)
-            {
-                <div class="usa-summary-box__text">
-                    @body
-                </div>
-            }
-        </div>
+<div class="usa-summary-box" role="region" aria-labelledby="summary-box-@Model.ContentKey">
+    <div class="usa-summary-box__body">
+        @if (!string.IsNullOrEmpty(heading))
+        {
+            @Html.Raw($"<{ht} class=\"usa-summary-box__heading\" id=\"summary-box-{Model.ContentKey}\">")
+                @heading
+            @Html.Raw($"</{ht}>")
+        }
+        @if (body != null)
+        {
+            <div class="usa-summary-box__text">
+                @body
+            </div>
+        }
     </div>
 </div>

@@ -41,6 +41,12 @@ i.e.
   grid-row: span var(--umb-block-grid--item-row-span, 1);
 }
 
+// Hero full-bleed breakout — edge-to-edge background inside a grid-container
+.umb-block-grid__layout-item[data-content-element-type-alias="elementHero"] > .usa-hero {
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
 // ============================================================
 // Umbraco Block List — vertical spacing between items
 // ============================================================

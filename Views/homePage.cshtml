@@ -14,5 +14,7 @@
 }
 @if (pageBlocks != null && pageBlocks.Any())
 {
-    @await Html.GetBlockGridHtmlAsync(pageBlocks)
+    <div class="grid-container">
+        @await Html.GetBlockGridHtmlAsync(pageBlocks)
+    </div>
 }

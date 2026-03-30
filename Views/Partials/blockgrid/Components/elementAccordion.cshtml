@@ -13,8 +13,7 @@
 }
 @if (items != null && items.Any())
 {
-    <div class="grid-container">
-        <div class="@classes" @(isMultiselectable ? "aria-multiselectable=\"true\"" : "")>
+    <div class="@classes" @(isMultiselectable ? "aria-multiselectable=\"true\"" : "")>
             @{int i = 0;}
             @foreach (var item in items)
             {
@@ -36,7 +35,7 @@
                 var idx = items.ToList().IndexOf(item) + 1;
                 var panelId = $"{accordionId}-{idx}";
                 var ht = headingLevel;
-                <@ht class="usa-accordion__heading">
+                @Html.Raw($"<{ht} class=\"usa-accordion__heading\">")
                     <button
                         type="button"
                         class="usa-accordion__button"
@@ -44,11 +43,10 @@
                         aria-controls="@panelId">
                         @heading
                     </button>
-                </@ht>
+                @Html.Raw($"</{ht}>")
                 <div id="@panelId" class="usa-accordion__content usa-prose" @(expanded ? "" : "hidden")>
                     @body
                 </div>
             }
-        </div>
     </div>
 }

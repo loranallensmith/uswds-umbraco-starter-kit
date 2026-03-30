@@ -1,4 +1,4 @@
-﻿@using Umbraco.Extensions
+@using Umbraco.Extensions
 @using Umbraco.Cms.Core.Models.Blocks
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
 @{
@@ -15,58 +15,57 @@
     ViewData["SeoOgImageUrl"] = ogImage?.Url();
 
     var pageBlocks = Model.Value<BlockGridModel>("pageBlocks");
+    var pageTopBlocks = Model.Value<BlockListModel>("pageTopBlocks");
     var sidebarBlocks = Model.Value<BlockListModel>("sidebarBlocks");
-
-    var fullWidthAliases = new HashSet<string> { "elementBreadcrumb", "elementAlert" };
-    var fullWidthBlocks = sidebarBlocks?.Where(b => b?.ContentKey != null && fullWidthAliases.Contains(b.Content.ContentType.Alias)).ToList()
-                         ?? new List<Umbraco.Cms.Core.Models.Blocks.BlockListItem>();
-    var narrowSidebarBlocks = sidebarBlocks?.Where(b => b?.ContentKey != null && !fullWidthAliases.Contains(b.Content.ContentType.Alias)).ToList()
-                              ?? new List<Umbraco.Cms.Core.Models.Blocks.BlockListItem>();
-    var hasSidebar = narrowSidebarBlocks.Any();
+    var hasSidebar = sidebarBlocks != null && sidebarBlocks.Any();
 }
+
+@* ── Section 1: Page header — edge-to-edge ── *@
+@if (!string.IsNullOrEmpty(pageTitle))
+{
+    if (headerImage != null)
+    {
+        <section class="usa-hero" style="background-image: url('@headerImage.Url()')">
+            <div class="grid-container">
+                <div class="usa-hero__callout">
+                    <h1 class="usa-hero__heading">@pageTitle</h1>
+                    @if (!string.IsNullOrEmpty(pageIntro))
+                    {
+                        <p>@pageIntro</p>
+                    }
+                </div>
+            </div>
+        </section>
+    }
+    else
+    {
+        <section class="usa-section usa-section--dark">
+            <div class="grid-container">
+                <h1>@pageTitle</h1>
+                @if (!string.IsNullOrEmpty(pageIntro))
+                {
+                    <p class="usa-intro">@pageIntro</p>
+                }
+            </div>
+        </section>
+    }
+}
+
+@* ── Section 2: Breadcrumbs + alerts — contained, full width of container ── *@
+@if (pageTopBlocks != null && pageTopBlocks.Any())
+{
+    <div class="grid-container margin-top-2">
+        @foreach (var block in pageTopBlocks)
+        {
+            if (block?.ContentKey == null) { continue; }
+            @await Html.PartialAsync("blocklist/Components/" + block.Content.ContentType.Alias, block)
+        }
+    </div>
+}
+
+@* ── Section 3: Main content + optional sidebar — contained ── *@
 <div class="grid-container">
-    @if (!string.IsNullOrEmpty(pageTitle))
-    {
-        <div class="grid-row">
-            <div class="grid-col-12">
-                @if (headerImage != null)
-                {
-                    <div class="usa-hero" style="background-image: url('@headerImage.Url()')">
-                        <div class="grid-container">
-                            <div class="usa-hero__callout">
-                                <h1 class="usa-hero__heading">@pageTitle</h1>
-                                @if (!string.IsNullOrEmpty(pageIntro))
-                                {
-                                    <p>@pageIntro</p>
-                                }
-                            </div>
-                        </div>
-                    </div>
-                }
-                else
-                {
-                    <div class="usa-section usa-section--dark padding-4">
-                        <h1>@pageTitle</h1>
-                        @if (!string.IsNullOrEmpty(pageIntro))
-                        {
-                            <p class="usa-intro">@pageIntro</p>
-                        }
-                    </div>
-                }
-            </div>
-        </div>
-    }
-
-    @foreach (var block in fullWidthBlocks)
-    {
-        <div class="grid-row">
-            <div class="grid-col-12">
-                @await Html.PartialAsync("blocklist/Components/" + block.Content.ContentType.Alias, block)
-            </div>
-        </div>
-    }
-
-    <div class="grid-row grid-gap">
+    <div class="grid-row grid-gap padding-top-4 padding-bottom-4">
         <div class="@(hasSidebar ? "desktop:grid-col-8" : "grid-col-12")">
             @if (pageBlocks != null && pageBlocks.Any())
             {
@@ -76,10 +75,13 @@
         @if (hasSidebar)
         {
             <aside class="desktop:grid-col-4">
-                @foreach (var block in narrowSidebarBlocks)
-                {
-                    @await Html.PartialAsync("blocklist/Components/" + block.Content.ContentType.Alias, block)
-                }
+                <div class="umb-block-list">
+                    @foreach (var block in sidebarBlocks!)
+                    {
+                        if (block?.ContentKey == null) { continue; }
+                        @await Html.PartialAsync("blocklist/Components/" + block.Content.ContentType.Alias, block)
+                    }
+                </div>
             </aside>
         }
     </div>

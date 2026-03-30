@@ -6,15 +6,13 @@
 }
 @if (cards != null && cards.Any())
 {
-    <div class="grid-container">
-        <ul class="usa-card-group">
-            @foreach (var card in cards)
-            {
-                if (card?.ContentKey == null) { continue; }
-                <li class="usa-card tablet:grid-col-4">
-                    @await Html.PartialAsync("blocklist/Components/elementCard", card)
-                </li>
-            }
-        </ul>
-    </div>
+    <ul class="usa-card-group">
+        @foreach (var card in cards)
+        {
+            if (card?.ContentKey == null) { continue; }
+            <li class="usa-card tablet:grid-col-4">
+                @await Html.PartialAsync("blocklist/Components/elementCard", card)
+            </li>
+        }
+    </ul>
 }
