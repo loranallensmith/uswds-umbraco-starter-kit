@@ -3,7 +3,7 @@
 @{
     var heading = Model.Content.Value<string>("heading");
     var headingLevel = Model.Content.Value<string>("headingLevel") ?? "h2";
-    var body = Model.Content.Value<IHtmlContent>("cardBody");
+    var body = Model.Content.Value<IHtmlEncodedString>("cardBody");
     var cardLayout = Model.Content.Value<string>("cardLayout") ?? "Default";
     var tag = Model.Content.Value<string>("cardTag");
     var footer = Model.Content.Value<string>("cardFooter");

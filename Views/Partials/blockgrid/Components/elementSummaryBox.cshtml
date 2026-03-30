@@ -3,7 +3,7 @@
 @{
     var heading = Model.Content.Value<string>("heading");
     var headingLevel = Model.Content.Value<string>("headingLevel") ?? "h2";
-    var body = Model.Content.Value<IHtmlContent>("summaryBoxBody");
+    var body = Model.Content.Value<IHtmlEncodedString>("summaryBoxBody");
     var ht = headingLevel;
 }
 <div class="grid-container">

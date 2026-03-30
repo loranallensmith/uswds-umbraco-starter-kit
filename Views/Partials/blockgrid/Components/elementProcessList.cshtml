@@ -14,7 +14,7 @@
                 if (item?.ContentKey == null) { continue; }
                 var heading = item.Content.Value<string>("heading") ?? "";
                 var headingLevel = item.Content.Value<string>("headingLevel") ?? "h2";
-                var body = item.Content.Value<IHtmlContent>("processBody");
+                var body = item.Content.Value<IHtmlEncodedString>("processBody");
                 var ht = headingLevel;
                 <li class="usa-process-list__item">
                     <@ht class="usa-process-list__heading">@heading</@ht>

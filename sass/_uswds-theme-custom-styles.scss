@@ -21,3 +21,30 @@ i.e.
 */
 
 @use "uswds-core" as *;
+
+// ============================================================
+// Umbraco Block Grid — 12-column frontend layout
+//
+// Umbraco ships no frontend CSS for the Block Grid editor.
+// Without this, items ignore columnSpan/rowSpan and just stack.
+// ============================================================
+
+.umb-block-grid__layout-container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: units(3);   // 1.5rem — matches USWDS grid-gap
+  row-gap: units(6);      // 3rem — vertical breathing room between block rows
+}
+
+.umb-block-grid__layout-item {
+  grid-column: span var(--umb-block-grid--item-column-span, 12);
+  grid-row: span var(--umb-block-grid--item-row-span, 1);
+}
+
+// ============================================================
+// Umbraco Block List — vertical spacing between items
+// ============================================================
+
+.umb-block-list > * + * {
+  margin-block-start: units(4); // 2rem
+}

@@ -22,7 +22,7 @@
                 i++;
                 var heading = item.Content.Value<string>("heading") ?? $"Item {i}";
                 var headingLevel = item.Content.Value<string>("headingLevel") ?? "h2";
-                var body = item.Content.Value<IHtmlContent>("accordionBody");
+                var body = item.Content.Value<IHtmlEncodedString>("accordionBody");
                 var expanded = item.Content.Value<bool>("accordionExpanded");
                 var panelId = $"{accordionId}-{i}";
             }
@@ -31,7 +31,7 @@
                 if (item?.ContentKey == null) { continue; }
                 var heading = item.Content.Value<string>("heading") ?? "";
                 var headingLevel = item.Content.Value<string>("headingLevel") ?? "h2";
-                var body = item.Content.Value<IHtmlContent>("accordionBody");
+                var body = item.Content.Value<IHtmlEncodedString>("accordionBody");
                 var expanded = item.Content.Value<bool>("accordionExpanded");
                 var idx = items.ToList().IndexOf(item) + 1;
                 var panelId = $"{accordionId}-{idx}";

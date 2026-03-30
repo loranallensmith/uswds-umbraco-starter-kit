@@ -1,7 +1,7 @@
 @using Umbraco.Extensions
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockGridItem>
 @{
-    var content = Model.Content.Value<IHtmlContent>("proseContent");
+    var content = Model.Content.Value<IHtmlEncodedString>("proseContent");
 }
 @if (content != null)
 {

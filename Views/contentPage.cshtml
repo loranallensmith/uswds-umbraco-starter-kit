@@ -16,7 +16,13 @@
 
     var pageBlocks = Model.Value<BlockGridModel>("pageBlocks");
     var sidebarBlocks = Model.Value<BlockListModel>("sidebarBlocks");
-    var hasSidebar = sidebarBlocks != null && sidebarBlocks.Any();
+
+    var fullWidthAliases = new HashSet<string> { "elementBreadcrumb", "elementAlert" };
+    var fullWidthBlocks = sidebarBlocks?.Where(b => b?.ContentKey != null && fullWidthAliases.Contains(b.Content.ContentType.Alias)).ToList()
+                         ?? new List<Umbraco.Cms.Core.Models.Blocks.BlockListItem>();
+    var narrowSidebarBlocks = sidebarBlocks?.Where(b => b?.ContentKey != null && !fullWidthAliases.Contains(b.Content.ContentType.Alias)).ToList()
+                              ?? new List<Umbraco.Cms.Core.Models.Blocks.BlockListItem>();
+    var hasSidebar = narrowSidebarBlocks.Any();
 }
 <div class="grid-container">
     @if (!string.IsNullOrEmpty(pageTitle))
@@ -39,7 +45,7 @@
                 }
                 else
                 {
-                    <div class="usa-section usa-section--dark padding-y-4">
+                    <div class="usa-section usa-section--dark padding-4">
                         <h1>@pageTitle</h1>
                         @if (!string.IsNullOrEmpty(pageIntro))
                         {
@@ -47,6 +53,15 @@
                         }
                     </div>
                 }
+            </div>
+        </div>
+    }
+
+    @foreach (var block in fullWidthBlocks)
+    {
+        <div class="grid-row">
+            <div class="grid-col-12">
+                @await Html.PartialAsync("blocklist/Components/" + block.Content.ContentType.Alias, block)
             </div>
         </div>
     }
@@ -61,9 +76,8 @@
         @if (hasSidebar)
         {
             <aside class="desktop:grid-col-4">
-                @foreach (var block in sidebarBlocks!)
+                @foreach (var block in narrowSidebarBlocks)
                 {
-                    if (block?.ContentKey == null) { continue; }
                     @await Html.PartialAsync("blocklist/Components/" + block.Content.ContentType.Alias, block)
                 }
             </aside>

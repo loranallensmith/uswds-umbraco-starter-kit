@@ -2,7 +2,7 @@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockGridItem>
 @{
     var heading = Model.Content.Value<string>("alertHeading");
-    var body = Model.Content.Value<IHtmlContent>("alertBody");
+    var body = Model.Content.Value<IHtmlEncodedString>("alertBody");
     var variant = Model.Content.Value<string>("alertVariant") ?? "info";
     var slim = Model.Content.Value<bool>("alertSlim");
     var noIcon = Model.Content.Value<bool>("alertNoIcon");
