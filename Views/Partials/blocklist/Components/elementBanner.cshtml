@@ -1,3 +1,39 @@
-@* Banner is rendered via _Banner.cshtml partial in the layout — this file exists to satisfy the block list router. *@
 @using Umbraco.Extensions
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockListItem>
+@{
+    var domain = Model.Content.Value<string>("bannerDomain") ?? "gov";
+    var language = Model.Content.Value<string>("bannerLanguage") ?? "English";
+    var headerOverride = Model.Content.Value<string>("bannerHeader");
+    var isSpanish = language == "Spanish";
+    var isMil = domain == "mil";
+    var defaultHeader = isSpanish
+        ? (isMil ? "Un sitio web oficial de las Fuerzas Armadas de los Estados Unidos" : "Un sitio web oficial del Gobierno de Estados Unidos")
+        : (isMil ? "An official website of the U.S. Military" : "An official website of the United States government");
+    var bannerText = !string.IsNullOrEmpty(headerOverride) ? headerOverride : defaultHeader;
+}
+<section class="usa-banner" aria-label="@(isSpanish ? "Información oficial del sitio web del gobierno" : "Official government website")">
+    <div class="usa-accordion">
+        <header class="usa-banner__header">
+            <div class="usa-banner__inner">
+                <div class="grid-col-auto">
+                    <img
+                        aria-hidden="true"
+                        class="usa-banner__header-flag"
+                        src="/assets/uswds/img/us_flag_small.png"
+                        alt="" />
+                </div>
+                <div class="grid-col-fill tablet:grid-col-auto" aria-hidden="true">
+                    <p class="usa-banner__header-text">@bannerText</p>
+                    <p class="usa-banner__header-action">@(isSpanish ? "Así es como usted puede verificarlo" : "Here's how you know")</p>
+                </div>
+                <button
+                    type="button"
+                    class="usa-accordion__button usa-banner__button"
+                    aria-expanded="false"
+                    aria-controls="gov-banner-default">
+                    <span class="usa-banner__button-text">@(isSpanish ? "Así es como usted puede verificarlo" : "Here's how you know")</span>
+                </button>
+            </div>
+        </header>
+    </div>
+</section>
