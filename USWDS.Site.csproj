@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <PackageReference Include="Umbraco.Cms" Version="17.2.2" />
+    <PackageReference Include="Umbraco.Community.BlockPreview" Version="5.0.0" />
   </ItemGroup>
 
   <ItemGroup>
