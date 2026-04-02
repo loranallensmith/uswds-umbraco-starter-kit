@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "USWDS Umbraco Community",
+  "classifications": ["Web", "CMS", "Umbraco", "USWDS", "Government"],
+  "identity": "UswdsUmbraco.StarterKit.CSharp",
+  "name": "USWDS Umbraco Starter Kit",
+  "shortName": "uswds-umbraco",
+  "description": "An Umbraco CMS starter site with the U.S. Web Design System (USWDS). Includes pre-built document types, block components (Hero, Alert, Card Group, Accordion, Process List, Summary Box, and more), Razor views, and a USWDS Sass pipeline.",
+  "defaultName": "UswdsUmbraco.Web",
+  "sourceName": "USWDS.Site",
+  "preferNameDirectory": true,
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "symbols": {
+    "IncludeDemoContent": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "displayName": "Include demo content",
+      "description": "Seed the site with example government agency pages (Home, About, Benefits, How to Apply, News) via uSync on first boot."
+    },
+    "DeliveryApi": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "displayName": "Enable Delivery API",
+      "description": "Enable the Umbraco Content Delivery API for headless/hybrid scenarios."
+    },
+    "IncludeMcp": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "displayName": "Include MCP config",
+      "description": "Include .mcp.json for the Umbraco MCP dev server (AI-assisted content management)."
+    },
+    "UmbracoGlobalId": {
+      "type": "generated",
+      "generator": "guid",
+      "replaces": "90848bc9-3b18-4bdf-9f07-e63d9a067bd3",
+      "parameters": {
+        "format": "D"
+      }
+    }
+  },
+  "primaryOutputs": [
+    {
+      "path": "USWDS.Site.csproj"
+    }
+  ],
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "exclude": [
+            "bin/**",
+            "obj/**",
+            "node_modules/**",
+            "umbraco/Data/**",
+            "umbraco/Logs/**",
+            "umbraco/models/ood.flag",
+            ".env",
+            ".claude/**",
+            ".git/**",
+            "appsettings-schema.json",
+            "appsettings-schema.*.json",
+            "umbraco-package-schema.json",
+            "Properties/launchSettings.json"
+          ]
+        },
+        {
+          "condition": "(!IncludeDemoContent)",
+          "exclude": [
+            "uSync/v17/Content/**"
+          ]
+        },
+        {
+          "condition": "(!IncludeMcp)",
+          "exclude": [
+            ".mcp.json"
+          ]
+        }
+      ]
+    }
+  ],
+  "postActions": [
+    {
+      "id": "restore",
+      "description": "Restore NuGet packages",
+      "manualInstructions": [
+        {
+          "text": "Run 'dotnet restore'"
+        }
+      ],
+      "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
+      "continueOnError": true
+    },
+    {
+      "id": "npm-install",
+      "description": "Install frontend dependencies",
+      "manualInstructions": [
+        {
+          "text": "Run 'npm install' to install USWDS dependencies, then 'npx gulp compile' to rebuild styles."
+        }
+      ],
+      "actionId": "AC1156F7-BB77-4DB8-B28F-24EEBCCA1E5C",
+      "continueOnError": true,
+      "args": {
+        "text": "Run 'npm install' to install USWDS dependencies. The compiled CSS/JS/fonts are already included, so this is only needed if you want to customize the Sass theme."
+      }
+    }
+  ]
+}

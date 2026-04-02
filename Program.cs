@@ -3,7 +3,9 @@ WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 builder.CreateUmbracoBuilder()
     .AddBackOffice()
     .AddWebsite()
+//#if (DeliveryApi)
     .AddDeliveryApi()
+//#endif
     .AddComposers()
     .Build();
 
