@@ -2,11 +2,11 @@
   "$schema": "http://json.schemastore.org/template",
   "author": "USWDS Umbraco Community",
   "classifications": ["Web", "CMS", "Umbraco", "USWDS", "Government"],
-  "identity": "UswdsUmbraco.StarterKit.CSharp",
+  "identity": "Umbraco.Community.Templates.USWDS",
   "name": "USWDS Umbraco Starter Kit",
   "shortName": "uswds-umbraco",
   "description": "An Umbraco CMS starter site with the U.S. Web Design System (USWDS). Includes pre-built document types, block components (Hero, Alert, Card Group, Accordion, Process List, Summary Box, and more), Razor views, and a USWDS Sass pipeline.",
-  "defaultName": "UswdsUmbraco.Web",
+  "defaultName": "USWDS-Umbraco-Web",
   "sourceName": "USWDS.Site",
   "preferNameDirectory": true,
   "tags": {
