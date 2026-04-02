@@ -1,6 +1,6 @@
 {
   "$schema": "http://json.schemastore.org/template",
-  "author": "USWDS Umbraco Community",
+  "author": "Allen Smith",
   "classifications": ["Web", "CMS", "Umbraco", "USWDS", "Government"],
   "identity": "Umbraco.Community.Templates.USWDS",
   "name": "USWDS Umbraco Starter Kit",
@@ -12,6 +12,11 @@
   "tags": {
     "language": "C#",
     "type": "project"
+  },
+  "framework": {
+    "net10.0": {
+      "groupName": ".NET"
+    }
   },
   "symbols": {
     "IncludeDemoContent": {

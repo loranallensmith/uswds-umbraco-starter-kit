@@ -3,12 +3,17 @@
   <PropertyGroup>
     <PackageType>Template</PackageType>
     <PackageVersion>1.0.0</PackageVersion>
-    <PackageId>UswdsUmbraco.StarterKit</PackageId>
+    <PackageId>Umbraco.Community.Templates.USWDS</PackageId>
     <Title>USWDS Umbraco Starter Kit</Title>
     <Authors>USWDS Umbraco Community</Authors>
     <Description>A dotnet new template for creating an Umbraco CMS site with the U.S. Web Design System (USWDS). Includes pre-configured document types, block grid components, Razor views, USWDS Sass pipeline, and optional demo content.</Description>
     <PackageTags>dotnet-new;templates;umbraco;uswds;government;cms;starter-kit</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/loranallensmith/uswds-umbraco-starter-kit</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/loranallensmith/uswds-umbraco-starter-kit</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <Copyright>Copyright (c) 2026 Allen Smith</Copyright>
 
     <TargetFramework>net10.0</TargetFramework>
     <IncludeContentInPack>true</IncludeContentInPack>
@@ -21,6 +26,7 @@
   <ItemGroup>
     <Content Include="USWDS.Site/**"
              Exclude="USWDS.Site/bin/**;USWDS.Site/obj/**;USWDS.Site/node_modules/**;USWDS.Site/umbraco/Data/**;USWDS.Site/umbraco/Logs/**;USWDS.Site/.env;USWDS.Site/.claude/**;USWDS.Site/.git/**" />
+    <Content Include="README.md" PackagePath="README.md" />
     <Compile Remove="**" />
   </ItemGroup>
 
