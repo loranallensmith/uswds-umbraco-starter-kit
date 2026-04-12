@@ -7,7 +7,7 @@
     <Title>USWDS Umbraco Starter Kit</Title>
     <Authors>USWDS Umbraco Community</Authors>
     <Description>A dotnet new template for creating an Umbraco CMS site with the U.S. Web Design System (USWDS). Includes pre-configured document types, block grid components, Razor views, USWDS Sass pipeline, and optional demo content.</Description>
-    <PackageTags>dotnet-new;templates;umbraco;uswds;government;cms;starter-kit</PackageTags>
+    <PackageTags>umbraco-marketplace;dotnet-new;templates;umbraco;uswds;government;cms;starter-kit</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/loranallensmith/uswds-umbraco-starter-kit</PackageProjectUrl>
@@ -22,6 +22,10 @@
     <NoWarn>$(NoWarn);NU5128</NoWarn>
     <NoDefaultExcludes>true</NoDefaultExcludes>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Umbraco.Cms.Core" Version="17.2.2" PrivateAssets="all" />
+  </ItemGroup>
 
   <ItemGroup>
     <Content Include="USWDS.Site/**"

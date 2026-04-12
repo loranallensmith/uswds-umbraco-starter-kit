@@ -1,0 +1,23 @@
+{
+  "$schema": "https://marketplace.umbraco.com/umbraco-marketplace-schema.json",
+  "Category": "Themes & Starter Kits",
+  "Description": "A dotnet new template for creating an Umbraco CMS site with the U.S. Web Design System (USWDS). Includes pre-configured document types, block grid components, Razor views, USWDS Sass pipeline, and optional demo content.",
+  "AuthorDetails": {
+    "Name": "Allen Smith",
+    "Url": "https://github.com/loranallensmith",
+    "ImageUrl": "https://github.com/loranallensmith.png"
+  },
+  "DocumentationUrl": "https://github.com/loranallensmith/uswds-umbraco-starter-kit",
+  "IssueTrackerUrl": "https://github.com/loranallensmith/uswds-umbraco-starter-kit/issues",
+  "LicenseTypes": [
+    "Free"
+  ],
+  "PackageType": "Package",
+  "Tags": [
+    "uswds",
+    "government",
+    "starter-kit",
+    "dotnet-new",
+    "template"
+  ]
+}
